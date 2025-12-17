@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+
+  <body class="page">
+    <div class="card">
+      <h1>BMI Calculator</h1>
+      <p class="subtitle">Enter your weight (kg) and height (m)</p>
+
+      <form id="bmiForm" action="/calculate-bmi" method="POST" class="form">
+        <label>
+          Weight (kg)
+          <input type="number" name="weight" id="weight" step="0.1" min="0" required />
+        </label>
+
+        <label>
+          Height (m)
+          <input type="number" name="height" id="height" step="0.01" min="0" required />
+        </label>
+
+        <button class="btn" type="submit">Calculate BMI</button>
+
+        <p id="errorMsg" class="error hidden"></p>
+      </form>
+    </div>
+
+    <script>
+      const form = document.getElementById("bmiForm");
+      const errorMsg = document.getElementById("errorMsg");
+
+      form.addEventListener("submit", (e) => {
+        errorMsg.classList.add("hidden");
+        const w = parseFloat(document.getElementById("weight").value);
+        const h = parseFloat(document.getElementById("height").value);
+
+        if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) {
+          e.preventDefault();
+          errorMsg.textContent = "Please enter positive numbers for weight and height.";
+          errorMsg.classList.remove("hidden");
+        }
+      });
+    </script>
+  </body>
+</html>
